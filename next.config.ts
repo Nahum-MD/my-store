@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Tailwind CSS: la plantilla lo procesa con un loader de Turbopack.
+  // No borrar: sin esto no se aplica ningún estilo.
   turbopack: {
     rules: {
       "*.css": {
@@ -9,6 +10,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "placehold.co" }],
   },
 };
 

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+
+import { SiteHeader } from "@/components/site-header";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s · Lumen Store",
   },
   description:
-    "Tienda en línea de demostración construida con Next.js, TypeScript, Supabase y Stripe.",
+    "Papelería en línea de demostración construida con Next.js, TypeScript, Supabase y Stripe.",
 };
 
 export default function RootLayout({
@@ -26,6 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} bg-white font-sans text-zinc-900 antialiased`}
       >
+        <SiteHeader />
         {children}
       </body>
     </html>
