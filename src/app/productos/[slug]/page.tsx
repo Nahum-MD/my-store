@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { formatPrice } from "@/lib/format";
 import { getProductBySlug } from "@/lib/products";
 
+import { AddToCartButton } from "@/components/add-to-cart-button";
+
 export async function generateMetadata(
   props: PageProps<"/productos/[slug]">,
 ): Promise<Metadata> {
@@ -66,13 +68,18 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           </p>
           <p className="leading-relaxed text-zinc-600">{product.description}</p>
 
-          <button
-            type="button"
-            disabled
-            className="mt-4 rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {soldOut ? "Agotado" : "Agregar al carrito (próximamente)"}
-          </button>
+          <div className="mt-4">
+            <AddToCartButton
+              product={{
+                productId: product.id,
+                slug: product.slug,
+                name: product.name,
+                priceCents: product.price_cents,
+                imageUrl: product.image_url,
+                stock: product.stock,
+              }}
+            />
+          </div>
         </div>
       </div>
     </main>

@@ -6,9 +6,11 @@ import type { ProductListItem } from "@/lib/products";
 
 type ProductCardProps = {
   product: ProductListItem;
+  /** true para las tarjetas visibles al cargar la página (primera fila). */
+  eager?: boolean;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, eager = false }: ProductCardProps) {
   const soldOut = product.stock === 0;
 
   return (
@@ -19,6 +21,7 @@ export function ProductCard({ product }: ProductCardProps) {
             src={product.image_url}
             alt={product.name}
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-300 group-hover:scale-105"
           />

@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { CartLink } from "@/components/cart-link";
+
 export function SiteHeader() {
   return (
     <header className="border-b border-zinc-200">
@@ -7,10 +9,11 @@ export function SiteHeader() {
         <Link href="/" className="text-lg font-bold">
           Lumen Store
         </Link>
-        <nav className="flex gap-6 text-sm">
+        <nav className="flex items-center gap-6 text-sm">
           <Link href="/productos" className="hover:underline">
             Productos
           </Link>
+          <CartLink />
         </nav>
       </div>
     </header>

@@ -55,9 +55,9 @@ export default async function ProductsPage(props: PageProps<"/productos">) {
         </div>
       ) : (
         <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
+          {products.map((product, index) => (
             <li key={product.id}>
-              <ProductCard product={product} />
+              <ProductCard product={product} eager={index < 4} />
             </li>
           ))}
         </ul>
