@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { requireProfile } from "@/lib/auth";
 import { signOut } from "@/lib/auth-actions";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Mi cuenta",
@@ -29,14 +30,22 @@ export default async function AccountPage() {
         </div>
       </dl>
 
-      <form action={signOut} className="mt-8">
-        <button
-          type="submit"
-          className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-50"
+      <div className="mt-8 flex flex-wrap gap-4">
+        <Link
+          href="/pedidos"
+          className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700"
         >
-          Cerrar sesión
-        </button>
-      </form>
+          Mis pedidos
+        </Link>
+        <form action={signOut}>
+          <button
+            type="submit"
+            className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-50"
+          >
+            Cerrar sesión
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

@@ -47,12 +47,20 @@ export default async function CheckoutSuccessPage(props: PageProps<"/checkout/ex
           : "Cuando Stripe confirme el pago, tu pedido aparecerá en tu historial."}
       </p>
 
-      <Link
-        href="/productos"
-        className="mt-4 rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700"
-      >
-        Seguir comprando
-      </Link>
+      <div className="mt-4 flex flex-wrap gap-4">
+        <Link
+          href="/pedidos"
+          className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700"
+        >
+          Ver mis pedidos
+        </Link>
+        <Link
+          href="/productos"
+          className="rounded-md border border-zinc-300 px-5 py-3 text-sm font-medium hover:bg-zinc-50"
+        >
+          Seguir comprando
+        </Link>
+      </div>
     </main>
   );
 }
