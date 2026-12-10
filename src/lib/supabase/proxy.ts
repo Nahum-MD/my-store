@@ -5,7 +5,7 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/env";
 import type { Database } from "@/types/database";
 
 // Rutas que requieren sesión. Las siguientes se agregan en los pasos 6–8.
-const PROTECTED_PREFIXES = ["/cuenta", "/pedidos", "/admin"];
+const PROTECTED_PREFIXES = ["/cuenta", "/pedidos", "/admin" , "/checkout"];
 
 function isProtected(pathname: string): boolean {
   return PROTECTED_PREFIXES.some(

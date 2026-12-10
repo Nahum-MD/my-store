@@ -211,6 +211,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_order_from_checkout: {
+        Args: {
+          p_currency: string
+          p_customer_email?: string
+          p_items: Json
+          p_stripe_checkout_session_id: string
+          p_stripe_payment_intent_id?: string
+          p_total_cents: number
+          p_user_id: string
+        }
+        Returns: string
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {

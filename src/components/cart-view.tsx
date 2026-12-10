@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useCart, useIsClient } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
 
+import { CheckoutButton } from "@/components/checkout-button";
+
 export function CartView() {
   const isClient = useIsClient();
   const { items, count, subtotalCents, update, remove, clear } = useCart();
@@ -100,13 +102,9 @@ export function CartView() {
         <p className="mt-2 text-xs text-zinc-500">
           Los precios y existencias se confirman al pagar.
         </p>
-        <button
-          type="button"
-          disabled
-          className="mt-6 w-full rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Proceder al pago (próximamente)
-        </button>
+
+        <CheckoutButton items={items} />
+
         <button
           type="button"
           onClick={clear}
