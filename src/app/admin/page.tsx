@@ -1,21 +1,39 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
+import { getAdminStats } from "@/lib/admin/queries";
 import { requireAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Panel de administración",
+  title: "Admin · Resumen",
 };
 
-export default async function AdminPage() {
+export default async function AdminHomePage() {
   const profile = await requireAdmin();
+  const stats = await getAdminStats();
+
+  const cards = [
+    { label: "Productos activos", value: stats.activeProducts, href: "/admin/productos" },
+    { label: "Productos agotados", value: stats.soldOutProducts, href: "/admin/productos" },
+    { label: "Pedidos por enviar", value: stats.ordersToShip, href: "/admin/pedidos?estado=paid" },
+  ];
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="text-3xl font-bold">Panel de administración</h1>
-      <p className="mt-4 text-zinc-600">
-        Hola, {profile.full_name ?? profile.email}. Aquí gestionaremos productos y pedidos en el
-        paso 8.
-      </p>
-    </main>
+    <div>
+      <h1 className="text-3xl font-bold">Hola, {profile.full_name ?? "admin"}</h1>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+        {cards.map((card) => (
+          <li key={card.label}>
+            <Link
+              href={card.href}
+              className="flex flex-col gap-1 rounded-lg border border-zinc-200 p-6 hover:border-zinc-900"
+            >
+              <span className="text-sm text-zinc-500">{card.label}</span>
+              <span className="text-3xl font-bold">{card.value}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
