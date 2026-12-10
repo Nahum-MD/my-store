@@ -33,11 +33,18 @@ export function CartView() {
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-3">
       <ul className="divide-y divide-zinc-200 border-y border-zinc-200 lg:col-span-2">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <li key={item.productId} className="flex gap-4 py-6">
             <div className="relative size-24 shrink-0 overflow-hidden rounded-md bg-zinc-100">
-              {item.imageUrl ? (
-                <Image src={item.imageUrl} alt="" fill sizes="96px" className="object-cover" />
+            {item.imageUrl ? (
+                <Image
+                  src={item.imageUrl}
+                  alt=""
+                  fill
+                  sizes="96px"
+                  loading={index < 3 ? "eager" : "lazy"}
+                  className="object-cover"
+                />
               ) : null}
             </div>
 

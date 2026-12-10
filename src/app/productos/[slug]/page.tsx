@@ -53,7 +53,8 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
               src={product.image_url}
               alt={product.name}
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
@@ -63,7 +64,11 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
         <div className="flex flex-col gap-4">
           <h1 className="text-3xl font-bold">{product.name}</h1>
           <p className="text-2xl">{formatPrice(product.price_cents)}</p>
-          <p className={soldOut ? "text-sm text-red-600" : "text-sm text-green-700"}>
+          <p
+            className={
+              soldOut ? "text-sm text-red-600" : "text-sm text-green-700"
+            }
+          >
             {soldOut ? "Agotado" : `Disponible: ${product.stock} piezas`}
           </p>
           <p className="leading-relaxed text-zinc-600">{product.description}</p>
