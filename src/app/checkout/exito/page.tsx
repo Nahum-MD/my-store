@@ -41,7 +41,7 @@ export default async function CheckoutSuccessPage(props: PageProps<"/checkout/ex
       <h1 className="text-3xl font-bold">
         {paid ? "¡Gracias por tu compra!" : "Estamos procesando tu pago"}
       </h1>
-      <p className="text-zinc-600">
+      <p className="text-stone-600">
         {paid
           ? `Recibimos tu pago por ${formatPrice(session.amount_total ?? 0)}. Tu pedido aparecerá en tu historial en unos segundos.`
           : "Cuando Stripe confirme el pago, tu pedido aparecerá en tu historial."}
@@ -50,13 +50,13 @@ export default async function CheckoutSuccessPage(props: PageProps<"/checkout/ex
       <div className="mt-4 flex flex-wrap gap-4">
         <Link
           href="/pedidos"
-          className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700"
+          className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700"
         >
           Ver mis pedidos
         </Link>
         <Link
           href="/productos"
-          className="rounded-md border border-zinc-300 px-5 py-3 text-sm font-medium hover:bg-zinc-50"
+          className="rounded-md border border-stone-300 px-5 py-3 text-sm font-medium hover:bg-stone-50"
         >
           Seguir comprando
         </Link>

@@ -26,9 +26,9 @@ export default async function AdminHomePage() {
           <li key={card.label}>
             <Link
               href={card.href}
-              className="flex flex-col gap-1 rounded-lg border border-zinc-200 p-6 hover:border-zinc-900"
+              className="flex flex-col gap-1 rounded-lg border border-stone-200 p-6 hover:border-stone-900"
             >
-              <span className="text-sm text-zinc-500">{card.label}</span>
+              <span className="text-sm text-stone-500">{card.label}</span>
               <span className="text-3xl font-bold">{card.value}</span>
             </Link>
           </li>

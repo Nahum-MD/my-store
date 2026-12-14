@@ -38,7 +38,7 @@ export default async function AdminOrdersPage(props: PageProps<"/admin/pedidos">
               key={filter.label}
               href={filter.status ? `/admin/pedidos?estado=${filter.status}` : "/admin/pedidos"}
               className={`rounded-full px-3 py-1 text-sm ${
-                active ? "bg-zinc-900 text-white" : "border border-zinc-300 hover:bg-zinc-50"
+                active ? "bg-stone-900 text-white" : "border border-stone-300 hover:bg-stone-50"
               }`}
             >
               {filter.label}
@@ -48,11 +48,11 @@ export default async function AdminOrdersPage(props: PageProps<"/admin/pedidos">
       </nav>
 
       {orders.length === 0 ? (
-        <p className="mt-8 text-zinc-600">No hay pedidos con ese estado.</p>
+        <p className="mt-8 text-stone-600">No hay pedidos con ese estado.</p>
       ) : (
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-zinc-200 text-left text-zinc-500">
+            <thead className="border-b border-stone-200 text-left text-stone-500">
               <tr>
                 <th className="py-3 font-medium">Pedido</th>
                 <th className="py-3 font-medium">Fecha</th>
@@ -61,7 +61,7 @@ export default async function AdminOrdersPage(props: PageProps<"/admin/pedidos">
                 <th className="py-3 text-right font-medium">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-200">
+            <tbody className="divide-y divide-stone-200">
               {orders.map((order) => (
                 <tr key={order.id}>
                   <td className="py-3">
@@ -69,10 +69,10 @@ export default async function AdminOrdersPage(props: PageProps<"/admin/pedidos">
                       {formatOrderNumber(order.id)}
                     </Link>
                   </td>
-                  <td className="py-3 text-zinc-600">{formatDateTime(order.created_at)}</td>
+                  <td className="py-3 text-stone-600">{formatDateTime(order.created_at)}</td>
                   <td className="py-3">
                     <p>{order.profile?.full_name ?? "—"}</p>
-                    <p className="text-xs text-zinc-500">{order.customer_email}</p>
+                    <p className="text-xs text-stone-500">{order.customer_email}</p>
                   </td>
                   <td className="py-3">
                     <OrderStatusBadge status={order.status} />

@@ -22,7 +22,7 @@ export default async function SignupPage(props: PageProps<"/registro">) {
     <main className="mx-auto max-w-md px-6 py-16">
       <h1 className="text-3xl font-bold">Crear cuenta</h1>
       <SignupForm next={nextPath} />
-      <p className="mt-6 text-sm text-zinc-600">
+      <p className="mt-6 text-sm text-stone-600">
         ¿Ya tienes cuenta?{" "}
         <Link
           href={`/login?next=${encodeURIComponent(nextPath)}`}

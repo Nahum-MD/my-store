@@ -15,7 +15,7 @@ export function CartLink() {
     >
       Carrito
       {count > 0 && (
-        <span className="rounded-full bg-zinc-900 px-2 py-0.5 text-xs font-medium text-white">
+        <span className="rounded-full bg-stone-900 px-2 py-0.5 text-xs font-medium text-white">
           {count}
         </span>
       )}

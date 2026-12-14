@@ -15,7 +15,7 @@ type ProductFormProps = {
 };
 
 const fieldClass =
-  "rounded-md border px-3 py-2 focus:border-zinc-900 focus:outline-none";
+  "rounded-md border px-3 py-2 focus:border-stone-900 focus:outline-none";
 
 export function ProductForm({ action, categories, initialValues, submitLabel }: ProductFormProps) {
   const [state, formAction, pending] = useActionState(action, { error: null });
@@ -42,7 +42,7 @@ export function ProductForm({ action, categories, initialValues, submitLabel }: 
           rows={4}
           defaultValue={values.description}
           aria-invalid={errors.description ? true : undefined}
-          className={`${fieldClass} ${errors.description ? "border-red-500" : "border-zinc-300"}`}
+          className={`${fieldClass} ${errors.description ? "border-red-500" : "border-stone-300"}`}
         />
         {errors.description && (
           <span className="text-xs text-red-600">{errors.description}</span>
@@ -71,7 +71,7 @@ export function ProductForm({ action, categories, initialValues, submitLabel }: 
             name="categoryId"
             defaultValue={values.categoryId}
             aria-invalid={errors.categoryId ? true : undefined}
-            className={`${fieldClass} bg-white ${errors.categoryId ? "border-red-500" : "border-zinc-300"}`}
+            className={`${fieldClass} bg-white ${errors.categoryId ? "border-red-500" : "border-stone-300"}`}
           >
             <option value="">Elige una categoría</option>
             {categories.map((category) => (
@@ -113,13 +113,13 @@ export function ProductForm({ action, categories, initialValues, submitLabel }: 
         <button
           type="submit"
           disabled={pending}
-          className="rounded-md bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-50"
+          className="rounded-md bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-50"
         >
           {pending ? "Guardando…" : submitLabel}
         </button>
         <Link
           href="/admin/productos"
-          className="rounded-md border border-zinc-300 px-5 py-2.5 text-sm font-medium hover:bg-zinc-50"
+          className="rounded-md border border-stone-300 px-5 py-2.5 text-sm font-medium hover:bg-stone-50"
         >
           Cancelar
         </Link>

@@ -10,7 +10,7 @@ type CatalogFiltersFormProps = {
 };
 
 const fieldClass =
-  "rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none";
+  "rounded-md border border-stone-300 bg-white px-3 py-2 text-sm focus:border-stone-900 focus:outline-none";
 
 function centsToPesosInput(cents: number | null): string {
   return cents === null ? "" : String(cents / 100);
@@ -23,7 +23,7 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
       // el formulario y los campos muestran los valores nuevos.
       key={JSON.stringify(filters)}
       action="/productos"
-      className="grid gap-4 rounded-lg border border-zinc-200 p-4 sm:grid-cols-2 lg:grid-cols-6"
+      className="grid gap-4 rounded-lg border border-stone-200 p-4 sm:grid-cols-2 lg:grid-cols-6"
     >
       <label className="flex flex-col gap-1 text-sm lg:col-span-2">
         <span className="font-medium">Buscar</span>
@@ -100,13 +100,13 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
         <div className="flex gap-3">
           <Link
             href="/productos"
-            className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-50"
+            className="rounded-md border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50"
           >
             Limpiar
           </Link>
           <button
             type="submit"
-            className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700"
+            className="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
           >
             Aplicar
           </button>

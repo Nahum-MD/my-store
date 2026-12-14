@@ -3,7 +3,7 @@ import { z } from "zod";
 import { parsePesosToCents } from "@/lib/catalog-filters";
 
 // Debe coincidir con images.remotePatterns de next.config.ts.
-export const ALLOWED_IMAGE_HOSTS = ["placehold.co"] as const;
+export const ALLOWED_IMAGE_HOSTS = ["placehold.co", "ezfhuveojmrzngzyaqvf.supabase.co"] as const;
 
 export const PRODUCT_FIELDS = [
   "name",

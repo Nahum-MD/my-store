@@ -41,12 +41,12 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
         type="button"
         onClick={handleClick}
         disabled={soldOut || reachedMax}
-        className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {label}
       </button>
       {inCart > 0 && (
-        <p className="text-sm text-zinc-600">
+        <p className="text-sm text-stone-600">
           Tienes {inCart} en el{" "}
           <Link href="/carrito" className="underline">
             carrito

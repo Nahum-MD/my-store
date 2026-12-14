@@ -29,7 +29,7 @@ export default async function OrderDetailPage(props: PageProps<"/pedidos/[id]">)
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12">
-      <nav className="mb-8 text-sm text-zinc-500">
+      <nav className="mb-8 text-sm text-stone-500">
         <Link href="/pedidos" className="hover:underline">
           Mis pedidos
         </Link>
@@ -41,13 +41,13 @@ export default async function OrderDetailPage(props: PageProps<"/pedidos/[id]">)
         <h1 className="text-3xl font-bold">Pedido {formatOrderNumber(order.id)}</h1>
         <OrderStatusBadge status={order.status} />
       </div>
-      <p className="mt-2 text-sm text-zinc-500">
+      <p className="mt-2 text-sm text-stone-500">
         Realizado el {formatDateTime(order.created_at)}
         {order.customer_email && <> · {order.customer_email}</>}
       </p>
 
       <table className="mt-8 w-full text-sm">
-        <thead className="border-b border-zinc-200 text-left text-zinc-500">
+        <thead className="border-b border-stone-200 text-left text-stone-500">
           <tr>
             <th className="py-3 font-medium">Producto</th>
             <th className="py-3 text-right font-medium">Precio</th>
@@ -55,7 +55,7 @@ export default async function OrderDetailPage(props: PageProps<"/pedidos/[id]">)
             <th className="py-3 text-right font-medium">Importe</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-200">
+        <tbody className="divide-y divide-stone-200">
           {order.order_items.map((item) => (
             <tr key={item.id}>
               <td className="py-3">
@@ -76,7 +76,7 @@ export default async function OrderDetailPage(props: PageProps<"/pedidos/[id]">)
             </tr>
           ))}
         </tbody>
-        <tfoot className="border-t-2 border-zinc-900">
+        <tfoot className="border-t-2 border-stone-900">
           <tr>
             <td colSpan={3} className="py-3 text-right font-semibold">
               Total pagado

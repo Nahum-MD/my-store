@@ -12,7 +12,15 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "placehold.co" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "placehold.co" },
+      // Supabase Storage: solo los buckets públicos de este proyecto.
+      {
+        protocol: "https",
+        hostname: "ezfhuveojmrzngzyaqvf.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
   },
 };
 

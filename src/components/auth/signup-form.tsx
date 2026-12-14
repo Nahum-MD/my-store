@@ -55,7 +55,7 @@ export function SignupForm({ next }: SignupFormProps) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-50"
+        className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-50"
       >
         {pending ? "Creando cuenta…" : "Crear cuenta"}
       </button>

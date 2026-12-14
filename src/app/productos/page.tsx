@@ -31,7 +31,7 @@ export default async function ProductsPage(props: PageProps<"/productos">) {
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
       <h1 className="text-3xl font-bold">{category ? category.name : "Productos"}</h1>
-      <p className="mt-2 text-sm text-zinc-500">
+      <p className="mt-2 text-sm text-stone-500">
         {countLabel}
         {filters.q && <> para “{filters.q}”</>}
       </p>
@@ -42,7 +42,7 @@ export default async function ProductsPage(props: PageProps<"/productos">) {
 
       {products.length === 0 ? (
         <div className="mt-12 flex flex-col items-start gap-4">
-          <p className="text-zinc-600">
+          <p className="text-stone-600">
             {filtered
               ? "No encontramos productos con esos filtros."
               : "Aún no hay productos."}

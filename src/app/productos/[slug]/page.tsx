@@ -33,7 +33,7 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
-      <nav className="mb-8 text-sm text-zinc-500">
+      <nav className="mb-8 text-sm text-stone-500">
         <Link href="/productos" className="hover:underline">
           Productos
         </Link>
@@ -47,7 +47,7 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
       </nav>
 
       <div className="grid gap-10 md:grid-cols-2">
-        <div className="relative aspect-square overflow-hidden rounded-lg bg-zinc-100">
+        <div className="relative aspect-square overflow-hidden rounded-lg bg-stone-100">
           {product.image_url ? (
             <Image
               src={product.image_url}
@@ -71,7 +71,7 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           >
             {soldOut ? "Agotado" : `Disponible: ${product.stock} piezas`}
           </p>
-          <p className="leading-relaxed text-zinc-600">{product.description}</p>
+          <p className="leading-relaxed text-stone-600">{product.description}</p>
 
           <div className="mt-4">
             <AddToCartButton

@@ -9,8 +9,8 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4">
-        <p className="text-sm font-semibold tracking-widest text-zinc-500 uppercase">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+        <p className="text-sm font-semibold tracking-widest text-stone-500 uppercase">
           Panel de administración
         </p>
         <nav className="flex gap-5 text-sm">

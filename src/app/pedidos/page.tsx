@@ -20,16 +20,16 @@ export default async function OrdersPage() {
 
       {orders.length === 0 ? (
         <div className="mt-8 flex flex-col items-start gap-4">
-          <p className="text-zinc-600">Todavía no has hecho ningún pedido.</p>
+          <p className="text-stone-600">Todavía no has hecho ningún pedido.</p>
           <Link
             href="/productos"
-            className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700"
+            className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700"
           >
             Ver productos
           </Link>
         </div>
       ) : (
-        <ul className="mt-8 divide-y divide-zinc-200 border-y border-zinc-200">
+        <ul className="mt-8 divide-y divide-stone-200 border-y border-stone-200">
           {orders.map((order) => {
             const itemCount = order.order_items.reduce((total, item) => total + item.quantity, 0);
 
@@ -37,15 +37,15 @@ export default async function OrdersPage() {
               <li key={order.id}>
                 <Link
                   href={`/pedidos/${order.id}`}
-                  className="flex flex-wrap items-center justify-between gap-4 py-5 hover:bg-zinc-50"
+                  className="flex flex-wrap items-center justify-between gap-4 py-5 hover:bg-stone-50"
                 >
                   <div className="flex flex-col gap-1">
                     <span className="font-medium">Pedido {formatOrderNumber(order.id)}</span>
-                    <span className="text-sm text-zinc-500">{formatDateTime(order.created_at)}</span>
+                    <span className="text-sm text-stone-500">{formatDateTime(order.created_at)}</span>
                   </div>
                   <div className="flex items-center gap-6">
                     <OrderStatusBadge status={order.status} />
-                    <span className="text-sm text-zinc-500">
+                    <span className="text-sm text-stone-500">
                       {itemCount} {itemCount === 1 ? "artículo" : "artículos"}
                     </span>
                     <span className="font-medium">{formatPrice(order.total_cents)}</span>

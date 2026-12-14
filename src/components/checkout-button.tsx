@@ -33,7 +33,7 @@ export function CheckoutButton({ items }: CheckoutButtonProps) {
         type="button"
         onClick={handleClick}
         disabled={isPending || items.length === 0}
-        className="w-full rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Redirigiendo a Stripe…" : "Proceder al pago"}
       </button>

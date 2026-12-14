@@ -15,7 +15,7 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
 
   return (
     <Link href={`/productos/${product.slug}`} className="group flex flex-col gap-3">
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-zinc-100">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-stone-100">
         {product.image_url ? (
           <Image
             src={product.image_url}
@@ -27,15 +27,15 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           />
         ) : null}
         {soldOut && (
-          <span className="absolute top-2 left-2 rounded bg-zinc-900 px-2 py-1 text-xs font-medium text-white">
+          <span className="absolute top-2 left-2 rounded bg-stone-900 px-2 py-1 text-xs font-medium text-white">
             Agotado
           </span>
         )}
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-xs text-zinc-500">{product.category.name}</p>
+        <p className="text-xs text-stone-500">{product.category.name}</p>
         <h3 className="font-medium group-hover:underline">{product.name}</h3>
-        <p className="text-sm text-zinc-700">{formatPrice(product.price_cents)}</p>
+        <p className="text-sm text-stone-700">{formatPrice(product.price_cents)}</p>
       </div>
     </Link>
   );

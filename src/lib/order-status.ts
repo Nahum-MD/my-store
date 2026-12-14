@@ -14,7 +14,7 @@ export const ORDER_STATUS_STYLES: Record<OrderStatus, string> = {
   paid: "bg-blue-50 text-blue-700",
   shipped: "bg-amber-50 text-amber-800",
   delivered: "bg-green-50 text-green-700",
-  cancelled: "bg-zinc-100 text-zinc-600",
+  cancelled: "bg-stone-100 text-stone-600",
 };
 
 /** A qué estados se puede pasar desde cada estado. */

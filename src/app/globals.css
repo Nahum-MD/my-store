@@ -1,5 +1,58 @@
 @import "tailwindcss";
 
+/* Fuentes: las variables las crea next/font en layout.tsx */
 @theme inline {
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-newsreader);
+}
+
+/* Colores de la marca: generan clases como bg-paper, text-ink, bg-accent */
+@theme {
+  --color-paper: #faf7f2; /* fondo principal, tono papel */
+  --color-paper-deep: #f2ede4; /* fondo de secciones y pie */
+  --color-ink: #1c1917; /* texto principal, casi negro */
+  --color-accent: #1f3a5f; /* azul tinta */
+  --color-accent-strong: #172c48;
+  --color-accent-soft: #e6ecf3;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Foco visible solo al navegar con teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+  }
+}
+
+/* ---------- Utilidades propias de la marca ---------- */
+
+/* Etiqueta pequeña en mayúsculas (sobre títulos, en el pie, etc.) */
+@utility eyebrow {
+  @apply text-xs font-medium tracking-[0.18em] text-stone-500 uppercase;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-6 py-3 text-xs font-medium tracking-[0.14em] text-paper uppercase transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-ink;
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-stone-300 px-6 py-3 text-xs font-medium tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility link-underline {
+  @apply underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-ink;
 }
