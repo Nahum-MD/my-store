@@ -10,7 +10,10 @@ type CatalogFiltersFormProps = {
 };
 
 const fieldClass =
-  "rounded-md border border-stone-300 bg-white px-3 py-2 text-sm focus:border-stone-900 focus:outline-none";
+  "rounded-sm border border-stone-300 bg-paper px-3 py-2 text-sm transition-colors focus:border-ink focus:outline-none";
+
+const labelClass = "flex flex-col gap-1.5";
+const labelTextClass = "text-[11px] font-medium tracking-[0.14em] text-stone-500 uppercase";
 
 function centsToPesosInput(cents: number | null): string {
   return cents === null ? "" : String(cents / 100);
@@ -23,10 +26,10 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
       // el formulario y los campos muestran los valores nuevos.
       key={JSON.stringify(filters)}
       action="/productos"
-      className="grid gap-4 rounded-lg border border-stone-200 p-4 sm:grid-cols-2 lg:grid-cols-6"
+      className="grid gap-5 rounded-sm border border-stone-200 bg-paper-deep/60 p-5 sm:grid-cols-2 lg:grid-cols-6"
     >
-      <label className="flex flex-col gap-1 text-sm lg:col-span-2">
-        <span className="font-medium">Buscar</span>
+      <label className={`${labelClass} lg:col-span-2`}>
+        <span className={labelTextClass}>Buscar</span>
         <input
           type="search"
           name="q"
@@ -36,8 +39,8 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">Categoría</span>
+      <label className={labelClass}>
+        <span className={labelTextClass}>Categoría</span>
         <select name="categoria" defaultValue={filters.categoria ?? ""} className={fieldClass}>
           <option value="">Todas</option>
           {categories.map((category) => (
@@ -48,8 +51,8 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">Precio mín. ($)</span>
+      <label className={labelClass}>
+        <span className={labelTextClass}>Precio mín. ($)</span>
         <input
           type="number"
           name="min"
@@ -61,8 +64,8 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">Precio máx. ($)</span>
+      <label className={labelClass}>
+        <span className={labelTextClass}>Precio máx. ($)</span>
         <input
           type="number"
           name="max"
@@ -74,8 +77,8 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">Ordenar por</span>
+      <label className={labelClass}>
+        <span className={labelTextClass}>Ordenar por</span>
         <select name="orden" defaultValue={filters.orden} className={fieldClass}>
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -86,28 +89,22 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
       </label>
 
       <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2 lg:col-span-6">
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-2 text-sm text-stone-700">
           <input
             type="checkbox"
             name="disponibles"
             value="1"
             defaultChecked={filters.soloDisponibles}
-            className="size-4"
+            className="size-4 accent-[var(--color-accent)]"
           />
           Solo productos disponibles
         </label>
 
         <div className="flex gap-3">
-          <Link
-            href="/productos"
-            className="rounded-md border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50"
-          >
+          <Link href="/productos" className="btn-secondary">
             Limpiar
           </Link>
-          <button
-            type="submit"
-            className="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
-          >
+          <button type="submit" className="btn-primary">
             Aplicar
           </button>
         </div>

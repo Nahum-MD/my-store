@@ -5,6 +5,11 @@ import { cache } from "react";
 import { escapeLike, type CatalogFilters } from "@/lib/catalog-filters";
 import { createClient } from "@/lib/supabase/server";
 
+// Columnas de las tarjetas de producto. "as const" conserva el texto exacto,
+// y Supabase lo usa para deducir el tipo de cada fila.
+const PRODUCT_LIST_COLUMNS =
+  "id, name, slug, price_cents, stock, image_url, category:categories(name, slug)" as const;
+
 export async function getCategories() {
   const supabase = await createClient();
 
@@ -23,10 +28,7 @@ export async function getCategories() {
 export async function getProducts(filters: CatalogFilters, categoryId: string | null) {
   const supabase = await createClient();
 
-  let query = supabase
-    .from("products")
-    .select("id, name, slug, price_cents, stock, image_url, category:categories(name, slug)")
-    .eq("is_active", true);
+  let query = supabase.from("products").select(PRODUCT_LIST_COLUMNS).eq("is_active", true);
 
   if (filters.q) {
     query = query.ilike("name", `%${escapeLike(filters.q)}%`);
@@ -58,8 +60,6 @@ export async function getProducts(filters: CatalogFilters, categoryId: string | 
       query = query.order("name", { ascending: true });
       break;
     default:
-      // Si algún día agregas una opción a SORT_OPTIONS y olvidas manejarla aquí,
-      // TypeScript marca error en esta línea.
       throw new Error(`Orden no soportado: ${filters.orden satisfies never}`);
   }
 
@@ -67,6 +67,46 @@ export async function getProducts(filters: CatalogFilters, categoryId: string | 
 
   if (error) {
     throw new Error(`No se pudieron cargar los productos: ${error.message}`);
+  }
+
+  return data;
+}
+
+/** Productos recientes y disponibles, para la página de inicio. */
+export async function getFeaturedProducts(limit = 4) {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("products")
+    .select(PRODUCT_LIST_COLUMNS)
+    .eq("is_active", true)
+    .gt("stock", 0)
+    .order("created_at", { ascending: false })
+    .order("name")
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`No se pudieron cargar los destacados: ${error.message}`);
+  }
+
+  return data;
+}
+
+/** Otros productos de la misma categoría, para el detalle. */
+export async function getRelatedProducts(categoryId: string, excludeProductId: string, limit = 4) {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("products")
+    .select(PRODUCT_LIST_COLUMNS)
+    .eq("is_active", true)
+    .eq("category_id", categoryId)
+    .neq("id", excludeProductId)
+    .order("name")
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`No se pudieron cargar los relacionados: ${error.message}`);
   }
 
   return data;
@@ -80,7 +120,7 @@ export const getProductBySlug = cache(async (slug: string) => {
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id, name, slug, description, price_cents, stock, image_url, category:categories(name, slug)",
+      "id, name, slug, description, price_cents, stock, image_url, category_id, category:categories(name, slug)",
     )
     .eq("slug", slug)
     .eq("is_active", true)

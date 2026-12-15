@@ -30,31 +30,34 @@ export default async function ProductsPage(props: PageProps<"/productos">) {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="text-3xl font-bold">{category ? category.name : "Productos"}</h1>
-      <p className="mt-2 text-sm text-stone-500">
-        {countLabel}
-        {filters.q && <> para “{filters.q}”</>}
-      </p>
+      <header className="border-b border-stone-200 pb-8">
+        <p className="eyebrow">{category ? "Categoría" : "Tienda"}</p>
+        <h1 className="mt-2 font-serif text-4xl tracking-tight md:text-5xl">
+          {category ? category.name : "Productos"}
+        </h1>
+        <p className="mt-3 text-sm text-stone-500">
+          {countLabel}
+          {filters.q && <> para “{filters.q}”</>}
+        </p>
+      </header>
 
       <div className="mt-8">
         <CatalogFiltersForm filters={filters} categories={categories} />
       </div>
 
       {products.length === 0 ? (
-        <div className="mt-12 flex flex-col items-start gap-4">
-          <p className="text-stone-600">
-            {filtered
-              ? "No encontramos productos con esos filtros."
-              : "Aún no hay productos."}
+        <div className="mt-16 flex flex-col items-center gap-4 text-center">
+          <p className="font-serif text-2xl">
+            {filtered ? "No encontramos productos con esos filtros." : "Aún no hay productos."}
           </p>
           {filtered && (
-            <Link href="/productos" className="text-sm font-medium underline">
+            <Link href="/productos" className="btn-secondary">
               Ver todos los productos
             </Link>
           )}
         </div>
       ) : (
-        <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product, index) => (
             <li key={product.id}>
               <ProductCard product={product} eager={index < 4} />

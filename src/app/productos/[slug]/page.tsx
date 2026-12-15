@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { formatPrice } from "@/lib/format";
-import { getProductBySlug } from "@/lib/products";
-
 import { AddToCartButton } from "@/components/add-to-cart-button";
+import { ProductCard } from "@/components/product-card";
+import { formatPrice } from "@/lib/format";
+import { getProductBySlug, getRelatedProducts } from "@/lib/products";
 
 export async function generateMetadata(
   props: PageProps<"/productos/[slug]">,
@@ -21,6 +21,12 @@ export async function generateMetadata(
   return { title: product.name, description: product.description };
 }
 
+function availabilityLabel(stock: number): string {
+  if (stock === 0) return "Agotado";
+  if (stock <= 5) return `Últimas ${stock} piezas`;
+  return "En existencia";
+}
+
 export default async function ProductPage(props: PageProps<"/productos/[slug]">) {
   const { slug } = await props.params;
   const product = await getProductBySlug(slug);
@@ -29,25 +35,28 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
     notFound();
   }
 
-  const soldOut = product.stock === 0;
+  const related = await getRelatedProducts(product.category_id, product.id);
+
+  const details = [
+    { label: "Categoría", value: product.category.name },
+    { label: "Disponibilidad", value: availabilityLabel(product.stock) },
+    { label: "Pago", value: "Seguro con Stripe" },
+  ];
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <nav className="mb-8 text-sm text-stone-500">
-        <Link href="/productos" className="hover:underline">
+    <main className="mx-auto max-w-6xl px-6 py-10">
+      <nav aria-label="Ruta de navegación" className="mb-8 text-xs tracking-[0.14em] text-stone-500 uppercase">
+        <Link href="/productos" className="hover:text-ink">
           Productos
         </Link>
         <span className="mx-2">/</span>
-        <Link
-          href={`/productos?categoria=${product.category.slug}`}
-          className="hover:underline"
-        >
+        <Link href={`/productos?categoria=${product.category.slug}`} className="hover:text-ink">
           {product.category.name}
         </Link>
       </nav>
 
-      <div className="grid gap-10 md:grid-cols-2">
-        <div className="relative aspect-square overflow-hidden rounded-lg bg-stone-100">
+      <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
+        <div className="relative aspect-square overflow-hidden rounded-sm bg-paper-deep">
           {product.image_url ? (
             <Image
               src={product.image_url}
@@ -61,19 +70,19 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-4">
-          <h1 className="text-3xl font-bold">{product.name}</h1>
-          <p className="text-2xl">{formatPrice(product.price_cents)}</p>
-          <p
-            className={
-              soldOut ? "text-sm text-red-600" : "text-sm text-green-700"
-            }
-          >
-            {soldOut ? "Agotado" : `Disponible: ${product.stock} piezas`}
-          </p>
-          <p className="leading-relaxed text-stone-600">{product.description}</p>
+        <div className="flex flex-col md:py-4">
+          {/* Etiqueta sobre el título, al estilo de las fichas de Appointed */}
+          <p className="eyebrow">{product.category.name}</p>
+          <h1 className="mt-3 font-serif text-4xl leading-tight tracking-tight md:text-5xl">
+            {product.name}
+          </h1>
+          <p className="mt-4 text-xl">{formatPrice(product.price_cents)}</p>
 
-          <div className="mt-4">
+          {product.description && (
+            <p className="mt-6 leading-relaxed text-stone-600">{product.description}</p>
+          )}
+
+          <div className="mt-8">
             <AddToCartButton
               product={{
                 productId: product.id,
@@ -85,8 +94,36 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
               }}
             />
           </div>
+
+          <section aria-labelledby="detalles" className="mt-10 border-t border-stone-200 pt-6">
+            <h2 id="detalles" className="eyebrow">
+              Detalles
+            </h2>
+            <dl className="mt-4 divide-y divide-stone-200 text-sm">
+              {details.map((detail) => (
+                <div key={detail.label} className="flex justify-between gap-4 py-3">
+                  <dt className="text-stone-500">{detail.label}</dt>
+                  <dd>{detail.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
       </div>
+
+      {related.length > 0 && (
+        <section className="mt-24 border-t border-stone-200 pt-16">
+          <p className="eyebrow">De la misma categoría</p>
+          <h2 className="mt-2 font-serif text-3xl">También te puede gustar</h2>
+          <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((item) => (
+              <li key={item.id}>
+                <ProductCard product={item} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

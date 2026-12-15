@@ -36,19 +36,19 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
   else if (justAdded) label = "Agregado ✓";
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <button
         type="button"
         onClick={handleClick}
         disabled={soldOut || reachedMax}
-        className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn-primary w-full py-4"
       >
         {label}
       </button>
       {inCart > 0 && (
-        <p className="text-sm text-stone-600">
+        <p className="text-center text-sm text-stone-600">
           Tienes {inCart} en el{" "}
-          <Link href="/carrito" className="underline">
+          <Link href="/carrito" className="link-underline">
             carrito
           </Link>
           .
