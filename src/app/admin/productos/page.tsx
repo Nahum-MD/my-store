@@ -21,10 +21,10 @@ export default async function AdminProductsPage(props: PageProps<"/admin/product
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">Productos</h1>
+        <h1 className="font-serif text-4xl tracking-tight">Productos</h1>
         <Link
           href="/admin/productos/nuevo"
-          className="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
+          className="btn-primary"
         >
           Nuevo producto
         </Link>
@@ -40,7 +40,7 @@ export default async function AdminProductsPage(props: PageProps<"/admin/product
         />
         <button
           type="submit"
-          className="rounded-md border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50"
+          className="btn-secondary"
         >
           Buscar
         </button>

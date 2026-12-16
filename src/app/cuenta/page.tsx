@@ -13,7 +13,7 @@ export default async function AccountPage() {
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-12">
-      <h1 className="text-3xl font-bold">Mi cuenta</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Mi cuenta</h1>
 
       <dl className="mt-8 divide-y divide-stone-200 border-y border-stone-200 text-sm">
         <div className="flex justify-between py-3">
@@ -33,14 +33,14 @@ export default async function AccountPage() {
       <div className="mt-8 flex flex-wrap gap-4">
         <Link
           href="/pedidos"
-          className="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
+          className="btn-primary"
         >
           Mis pedidos
         </Link>
         <form action={signOut}>
           <button
             type="submit"
-            className="rounded-md border border-stone-300 px-4 py-2 text-sm font-medium hover:bg-stone-50"
+            className="btn-secondary"
           >
             Cerrar sesión
           </button>

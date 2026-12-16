@@ -28,7 +28,7 @@ export default async function AdminOrdersPage(props: PageProps<"/admin/pedidos">
 
   return (
     <div>
-      <h1 className="text-3xl font-bold">Pedidos</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Pedidos</h1>
 
       <nav className="mt-6 flex flex-wrap gap-2">
         {FILTERS.map((filter) => {

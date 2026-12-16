@@ -21,7 +21,7 @@ export default async function LoginPage(props: PageProps<"/login">) {
 
   return (
     <main className="mx-auto max-w-md px-6 py-16">
-      <h1 className="text-3xl font-bold">Iniciar sesión</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Iniciar sesión</h1>
       <LoginForm next={nextPath} />
       <p className="mt-6 text-sm text-stone-600">
         ¿No tienes cuenta?{" "}

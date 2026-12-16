@@ -16,7 +16,7 @@ export default async function NewProductPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Nuevo producto</h1>
+      <h1 className="mb-8 font-serif text-4xl tracking-tight">Nuevo producto</h1>
       <ProductForm
         action={createProduct}
         categories={categories}

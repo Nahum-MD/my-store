@@ -17,13 +17,29 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
+// URL pública del sitio: la necesitan las vistas previas al compartir (deben ser absolutas).
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Lumen · Papelería",
     template: "%s · Lumen",
   },
   description:
     "Papelería para escribir, dibujar y organizarte. Tienda de demostración construida con Next.js, TypeScript, Supabase y Stripe.",
+  openGraph: {
+    siteName: "Lumen",
+    locale: "es_MX",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

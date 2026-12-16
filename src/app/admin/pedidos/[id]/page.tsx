@@ -38,7 +38,7 @@ export default async function AdminOrderPage(props: PageProps<"/admin/pedidos/[i
       </nav>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">Pedido {formatOrderNumber(order.id)}</h1>
+        <h1 className="font-serif text-4xl tracking-tight">Pedido {formatOrderNumber(order.id)}</h1>
         <OrderStatusBadge status={order.status} />
       </div>
 

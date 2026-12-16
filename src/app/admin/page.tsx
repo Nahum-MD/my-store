@@ -20,7 +20,7 @@ export default async function AdminHomePage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold">Hola, {profile.full_name ?? "admin"}</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Hola, {profile.full_name ?? "admin"}</h1>
       <ul className="mt-8 grid gap-4 sm:grid-cols-3">
         {cards.map((card) => (
           <li key={card.label}>
@@ -29,7 +29,7 @@ export default async function AdminHomePage() {
               className="flex flex-col gap-1 rounded-lg border border-stone-200 p-6 hover:border-stone-900"
             >
               <span className="text-sm text-stone-500">{card.label}</span>
-              <span className="text-3xl font-bold">{card.value}</span>
+              <span className="font-serif text-4xl tracking-tight">{card.value}</span>
             </Link>
           </li>
         ))}

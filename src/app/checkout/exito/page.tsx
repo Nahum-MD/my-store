@@ -38,7 +38,7 @@ export default async function CheckoutSuccessPage(props: PageProps<"/checkout/ex
     <main className="mx-auto flex max-w-2xl flex-col items-start gap-4 px-6 py-16">
       {paid && <ClearCartOnMount />}
 
-      <h1 className="text-3xl font-bold">
+      <h1 className="font-serif text-4xl tracking-tight">
         {paid ? "¡Gracias por tu compra!" : "Estamos procesando tu pago"}
       </h1>
       <p className="text-stone-600">
@@ -50,13 +50,13 @@ export default async function CheckoutSuccessPage(props: PageProps<"/checkout/ex
       <div className="mt-4 flex flex-wrap gap-4">
         <Link
           href="/pedidos"
-          className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700"
+          className="btn-primary"
         >
           Ver mis pedidos
         </Link>
         <Link
           href="/productos"
-          className="rounded-md border border-stone-300 px-5 py-3 text-sm font-medium hover:bg-stone-50"
+          className="btn-secondary"
         >
           Seguir comprando
         </Link>

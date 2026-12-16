@@ -10,13 +10,13 @@ export function FormField({ label, name, error, className, ...inputProps }: Form
   const errorId = `${name}-error`;
 
   return (
-    <label className="flex flex-col gap-1 text-sm">
+    <label className="flex flex-col gap-1.5 text-sm">
       <span className="font-medium">{label}</span>
       <input
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`rounded-md border px-3 py-2 focus:border-stone-900 focus:outline-none ${
+        className={`rounded-sm border bg-paper px-3 py-2.5 transition-colors focus:border-ink focus:outline-none ${
           error ? "border-red-500" : "border-stone-300"
         } ${className ?? ""}`}
         {...inputProps}

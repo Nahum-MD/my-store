@@ -43,7 +43,7 @@ export function LoginForm({ next }: LoginFormProps) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-50"
+        className="btn-primary"
       >
         {pending ? "Entrando…" : "Entrar"}
       </button>

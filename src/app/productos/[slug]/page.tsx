@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { AddToCartButton } from "@/components/add-to-cart-button";
-import { ProductCard } from "@/components/product-card";
+import { RelatedProducts } from "@/components/related-products";
+import { ProductGridSkeleton } from "@/components/skeletons";
 import { formatPrice } from "@/lib/format";
-import { getProductBySlug, getRelatedProducts } from "@/lib/products";
+import { getProductBySlug } from "@/lib/products";
 
 export async function generateMetadata(
   props: PageProps<"/productos/[slug]">,
@@ -18,7 +20,17 @@ export async function generateMetadata(
     return { title: "Producto no encontrado" };
   }
 
-  return { title: product.name, description: product.description };
+  return {
+    title: product.name,
+    description: product.description,
+    openGraph: {
+      title: product.name,
+      description: product.description,
+      images: product.image_url
+        ? [{ url: product.image_url, width: 1200, height: 1200, alt: product.name }]
+        : undefined,
+    },
+  };
 }
 
 function availabilityLabel(stock: number): string {
@@ -35,7 +47,6 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
     notFound();
   }
 
-  const related = await getRelatedProducts(product.category_id, product.id);
 
   const details = [
     { label: "Categoría", value: product.category.name },
@@ -111,19 +122,13 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
         </div>
       </div>
 
-      {related.length > 0 && (
-        <section className="mt-24 border-t border-stone-200 pt-16">
-          <p className="eyebrow">De la misma categoría</p>
-          <h2 className="mt-2 font-serif text-3xl">También te puede gustar</h2>
-          <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((item) => (
-              <li key={item.id}>
-                <ProductCard product={item} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section className="mt-24 border-t border-stone-200 pt-16">
+        <p className="eyebrow">De la misma categoría</p>
+        <h2 className="mt-2 font-serif text-3xl">También te puede gustar</h2>
+        <Suspense fallback={<ProductGridSkeleton count={4} />}>
+          <RelatedProducts categoryId={product.category_id} productId={product.id} />
+        </Suspense>
+      </section>
     </main>
   );
 }

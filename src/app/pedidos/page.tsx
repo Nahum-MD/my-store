@@ -16,14 +16,14 @@ export default async function OrdersPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12">
-      <h1 className="text-3xl font-bold">Mis pedidos</h1>
+      <h1 className="font-serif text-4xl tracking-tight">Mis pedidos</h1>
 
       {orders.length === 0 ? (
         <div className="mt-8 flex flex-col items-start gap-4">
           <p className="text-stone-600">Todavía no has hecho ningún pedido.</p>
           <Link
             href="/productos"
-            className="rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700"
+            className="btn-primary"
           >
             Ver productos
           </Link>

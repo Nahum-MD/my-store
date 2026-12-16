@@ -29,7 +29,7 @@ export default async function EditProductPage(props: PageProps<"/admin/productos
   return (
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">Editar producto</h1>
+        <h1 className="font-serif text-4xl tracking-tight">Editar producto</h1>
         {product.is_active && (
           <Link href={`/productos/${product.slug}`} className="text-sm underline">
             Ver en la tienda
