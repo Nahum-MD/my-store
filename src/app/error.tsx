@@ -16,7 +16,6 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col items-center px-6 py-24 text-center">
-      <p className="eyebrow">Algo salió mal</p>
       <h1 className="mt-3 font-serif text-5xl tracking-tight">No pudimos cargar esta página</h1>
       <p className="mt-4 max-w-md leading-relaxed text-stone-600">
         Intenta de nuevo en unos segundos. Si el problema continúa, vuelve al inicio.

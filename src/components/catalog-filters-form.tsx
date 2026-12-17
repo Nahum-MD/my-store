@@ -13,7 +13,7 @@ const fieldClass =
   "rounded-sm border border-stone-300 bg-paper px-3 py-2 text-sm transition-colors focus:border-ink focus:outline-none";
 
 const labelClass = "flex flex-col gap-1.5";
-const labelTextClass = "text-[11px] font-medium tracking-[0.14em] text-stone-500 uppercase";
+const labelTextClass = "text-sm font-medium text-stone-700";
 
 function centsToPesosInput(cents: number | null): string {
   return cents === null ? "" : String(cents / 100);

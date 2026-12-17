@@ -56,7 +56,7 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <nav aria-label="Ruta de navegación" className="mb-8 text-xs tracking-[0.14em] text-stone-500 uppercase">
+      <nav aria-label="Ruta de navegación" className="mb-8 text-sm text-stone-500">
         <Link href="/productos" className="hover:text-ink">
           Productos
         </Link>
@@ -123,7 +123,6 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
       </div>
 
       <section className="mt-24 border-t border-stone-200 pt-16">
-        <p className="eyebrow">De la misma categoría</p>
         <h2 className="mt-2 font-serif text-3xl">También te puede gustar</h2>
         <Suspense fallback={<ProductGridSkeleton count={4} />}>
           <RelatedProducts categoryId={product.category_id} productId={product.id} />

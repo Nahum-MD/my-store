@@ -69,7 +69,6 @@ export default async function ProductsPage(props: PageProps<"/productos">) {
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
       <header className="border-b border-stone-200 pb-8">
-        <p className="eyebrow">{category ? "Categoría" : "Tienda"}</p>
         <h1 className="mt-2 font-serif text-4xl tracking-tight md:text-5xl">
           {category ? category.name : "Productos"}
         </h1>

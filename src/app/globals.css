@@ -14,6 +14,9 @@
   --color-accent: #1f3a5f; /* azul tinta */
   --color-accent-strong: #172c48;
   --color-accent-soft: #e6ecf3;
+  
+  /* Curva de animación más marcada que la de Tailwind por defecto */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
@@ -38,21 +41,23 @@
   }
 }
 
-/* ---------- Utilidades propias de la marca ---------- */
 
-/* Etiqueta pequeña en mayúsculas (sobre títulos, en el pie, etc.) */
-@utility eyebrow {
-  @apply text-xs font-medium tracking-[0.18em] text-stone-500 uppercase;
-}
 
-@utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-6 py-3 text-xs font-medium tracking-[0.14em] text-paper uppercase transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-ink;
-}
+  /* ---------- Utilidades propias de la marca ---------- */
 
-@utility btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-stone-300 px-6 py-3 text-xs font-medium tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-50;
-}
-
-@utility link-underline {
-  @apply underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-ink;
-}
+  /* Etiqueta pequeña: solo donde aporta información (categoría, títulos del pie) */
+  @utility eyebrow {
+    @apply text-sm text-stone-500;
+  }
+  
+  @utility btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-6 py-3 text-sm font-medium text-paper transition-[background-color,transform] duration-150 ease-out hover:bg-accent active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-ink disabled:active:scale-100;
+  }
+  
+  @utility btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-stone-300 px-6 py-3 text-sm font-medium text-ink transition-[border-color,transform] duration-150 ease-out hover:border-ink active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  }
+  
+  @utility link-underline {
+    @apply underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-ink;
+  }

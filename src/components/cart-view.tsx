@@ -8,7 +8,7 @@ import { useCart, useIsClient } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
 
 const stepperButtonClass =
-  "flex size-9 items-center justify-center text-lg transition-colors hover:bg-paper-deep disabled:opacity-30 disabled:hover:bg-transparent";
+  "flex size-9 items-center justify-center text-lg transition-[background-color,transform] duration-150 ease-out hover:bg-paper-deep active:scale-90 disabled:opacity-30 disabled:hover:bg-transparent disabled:active:scale-100";
 
 export function CartView() {
   const isClient = useIsClient();

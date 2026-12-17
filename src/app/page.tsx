@@ -29,7 +29,6 @@ export default async function HomePage() {
       {/* ---------- Portada ---------- */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-2 md:py-20">
         <div className="flex flex-col items-start gap-6">
-          <p className="eyebrow">Papelería y artículos de escritorio</p>
           <h1 className="font-serif text-5xl leading-[1.05] tracking-tight md:text-6xl">
             Todo lo que necesitas para escribir, dibujar y organizarte.
           </h1>
@@ -63,7 +62,6 @@ export default async function HomePage() {
       {/* ---------- Categorías ---------- */}
       <section id="categorias" className="scroll-mt-24 border-y border-stone-200 bg-paper-deep">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <p className="eyebrow">Compra por categoría</p>
           <h2 className="mt-2 font-serif text-3xl md:text-4xl">Encuentra lo que buscas</h2>
 
           <ul className="mt-10 grid gap-px overflow-hidden rounded-sm border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-5">
@@ -74,8 +72,8 @@ export default async function HomePage() {
                   className="group flex h-full min-h-36 flex-col justify-between gap-8 bg-paper p-6 transition-colors hover:bg-white"
                 >
                   <span className="font-serif text-xl">{category.name}</span>
-                  <span className="text-xs tracking-[0.14em] text-stone-500 uppercase transition-colors group-hover:text-accent">
-                    Ver productos →
+                  <span className="text-sm text-stone-500 transition-colors group-hover:text-accent">
+                    Ver productos 
                   </span>
                 </Link>
               </li>
@@ -89,7 +87,6 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-6 py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Recién llegados</p>
               <h2 className="mt-2 font-serif text-3xl md:text-4xl">Novedades</h2>
             </div>
             <Link href="/productos?orden=nuevos" className="link-underline text-sm">

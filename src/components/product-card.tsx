@@ -23,11 +23,11 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
             fill
             loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
           />
         ) : null}
         {soldOut && (
-          <span className="absolute top-3 left-3 rounded-sm bg-paper px-2 py-1 text-[11px] font-medium tracking-[0.12em] text-stone-700 uppercase">
+          <span className="absolute top-3 left-3 rounded-sm bg-paper px-2 py-1 text-xs font-medium text-stone-700">
             Agotado
           </span>
         )}
