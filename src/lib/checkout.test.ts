@@ -56,6 +56,17 @@ describe("buildCheckoutLines", () => {
       error: 'Solo quedan 2 piezas de "Plumas". Ajusta la cantidad para continuar.',
     });
   });
+
+  it("usa singular cuando queda una sola pieza", () => {
+    const result = buildCheckoutLines(
+      [{ productId: ID_PLUMAS, quantity: 2 }],
+      [{ ...products[1], stock: 1 }],
+    );
+    expect(result).toEqual({
+      ok: false,
+      error: 'Solo queda 1 pieza de "Plumas". Ajusta la cantidad para continuar.',
+    });
+  });
 });
 
 describe("checkoutRequestSchema", () => {

@@ -39,6 +39,35 @@
   ::selection {
     background-color: var(--color-accent-soft);
   }
+  /* ---------- Sensación nativa en móvil ---------- */
+  html {
+    -webkit-tap-highlight-color: transparent; /* sin destello gris al tocar */
+    -webkit-text-size-adjust: 100%; /* sin texto agrandado al girar el teléfono */
+  }
+
+  a,
+  button,
+  summary,
+  label,
+  [role="button"] {
+    touch-action: manipulation; /* el toque responde sin esperar un doble toque */
+  }
+
+  button,
+  summary,
+  [role="button"] {
+    user-select: none; /* mantener presionado no selecciona el texto del botón */
+    -webkit-user-select: none;
+  }
+
+  /* iOS hace zoom en campos de menos de 16px: solo en pantallas táctiles */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
 }
 
 

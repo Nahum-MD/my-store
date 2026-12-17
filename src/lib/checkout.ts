@@ -64,8 +64,10 @@ export function buildCheckoutLines(
       return {
         ok: false,
         error:
-          product.stock === 0
-            ? `"${product.name}" se agotó. Elimínalo de tu carrito para continuar.`
+        product.stock === 0
+          ? `"${product.name}" se agotó. Elimínalo de tu carrito para continuar.`
+          : product.stock === 1
+            ? `Solo queda 1 pieza de "${product.name}". Ajusta la cantidad para continuar.`
             : `Solo quedan ${product.stock} piezas de "${product.name}". Ajusta la cantidad para continuar.`,
       };
     }

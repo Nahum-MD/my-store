@@ -45,7 +45,7 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-paper-deep md:aspect-square">
+        <div className="relative aspect-4/5 overflow-hidden rounded-sm bg-paper-deep md:aspect-square">
           <Image
             src={heroImage}
             alt="Escritorio con cuadernos, plumas y material de papelería"

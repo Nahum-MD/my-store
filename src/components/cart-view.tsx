@@ -52,11 +52,13 @@ export function CartView() {
               <div className="flex justify-between gap-4">
                 <Link
                   href={`/productos/${item.slug}`}
-                  className="font-serif text-lg leading-snug hover:text-accent"
+                  className="min-w-0 font-serif text-lg leading-snug hover:text-accent"
                 >
                   {item.name}
                 </Link>
-                <p className="font-medium">{formatPrice(item.priceCents * item.quantity)}</p>
+                <p className="shrink-0 font-medium whitespace-nowrap tabular-nums">
+                  {formatPrice(item.priceCents * item.quantity)}
+                </p>
               </div>
               <p className="text-sm text-stone-500">{formatPrice(item.priceCents)} c/u</p>
 

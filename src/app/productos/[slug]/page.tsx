@@ -35,6 +35,7 @@ export async function generateMetadata(
 
 function availabilityLabel(stock: number): string {
   if (stock === 0) return "Agotado";
+  if (stock === 1) return "Última pieza";
   if (stock <= 5) return `Últimas ${stock} piezas`;
   return "En existencia";
 }

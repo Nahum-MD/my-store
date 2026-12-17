@@ -95,7 +95,7 @@ export function CatalogFiltersForm({ filters, categories }: CatalogFiltersFormPr
             name="disponibles"
             value="1"
             defaultChecked={filters.soloDisponibles}
-            className="size-4 accent-[var(--color-accent)]"
+            className="size-4 accent-accent"
           />
           Solo productos disponibles
         </label>

@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Newsreader } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+
 
 import "./globals.css";
 
@@ -42,6 +43,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#1c1917", // color de la barra de aviso: la barra del navegador combina con ella
+  colorScheme: "light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -50,7 +56,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${newsreader.variable} flex min-h-dvh flex-col font-sans antialiased`}
+        className={`${geistSans.variable} ${newsreader.variable} flex min-h-svh flex-col font-sans antialiased`}
       >
         <div className="bg-ink px-4 py-2 text-center text-xs tracking-wide text-paper">
           Tienda de demostración: los pagos están en modo de prueba. Usa la tarjeta{" "}

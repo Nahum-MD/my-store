@@ -22,7 +22,7 @@ export default async function AccountPage() {
         </div>
         <div className="flex justify-between py-3">
           <dt className="text-stone-500">Correo</dt>
-          <dd>{profile.email ?? "—"}</dd>
+          <dd className="min-w-0 text-right wrap-anywhere">{profile.email ?? "—"}</dd>
         </div>
         <div className="flex justify-between py-3">
           <dt className="text-stone-500">Tipo de cuenta</dt>

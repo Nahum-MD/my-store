@@ -45,15 +45,18 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
       >
         {label}
       </button>
-      {inCart > 0 && (
-        <p className="text-center text-sm text-stone-600">
-          Tienes {inCart} en el{" "}
-          <Link href="/carrito" className="link-underline">
-            carrito
-          </Link>
-          .
-        </p>
-      )}
+      {/* La línea siempre ocupa su espacio, para que "Detalles" no baje al cargar. */}
+      <p className="min-h-5 text-center text-sm text-stone-600">
+        {inCart > 0 && (
+          <>
+            Tienes {inCart} en el{" "}
+            <Link href="/carrito" className="link-underline">
+              carrito
+            </Link>
+            .
+          </>
+        )}
+      </p>
     </div>
   );
 }

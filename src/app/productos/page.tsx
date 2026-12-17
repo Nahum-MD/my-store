@@ -27,7 +27,7 @@ async function ProductResults({ filters, categoryId, invalidCategory }: ProductR
 
   return (
     <>
-      <p className="mt-8 text-sm text-stone-500">
+      <p className="mt-8 text-sm text-stone-500 wrap-anywhere">
         {countLabel}
         {filters.q && <> para “{filters.q}”</>}
       </p>
@@ -79,7 +79,7 @@ export default async function ProductsPage(props: PageProps<"/productos">) {
       </div>
 
       {/* key: al cambiar los filtros, se vuelve a mostrar el esqueleto mientras llegan los nuevos resultados. */}
-      <Suspense key={JSON.stringify(filters)} fallback={<ProductGridSkeleton />}>
+      <Suspense key={JSON.stringify(filters)} fallback={<ProductGridSkeleton withCount />}>
         <ProductResults
           filters={filters}
           categoryId={category?.id ?? null}
